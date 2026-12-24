@@ -9,6 +9,11 @@
       "version": "1.0.1",
       "url": "https://github.com/YanXuLang/yanxu-gui/releases/download/v1.0.1/yanxu-gui-1.0.1-package.tar.gz",
       "checksum": "cb1e9ff3179c1a246b78b3474384e09931c18733aa22909ca7a333f805504039"
+    },
+    {
+      "version": "1.0.2",
+      "url": "https://github.com/YanXuLang/yanxu-gui/releases/download/v1.0.2/yanxu-gui-1.0.2-package.tar.gz",
+      "checksum": "666088f3dada873a844a5d62bbdc584f6a6832fa9e51b1b2e9745eab6cbccf95"
     }
   ]
 }
