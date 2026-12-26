@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-datetime-1.1.0-package.tar.gz",
+      "checksum": "6376972877de5a10fade08ddd5eedcbcdffb9c16b7b7d7445bede2b24f70bc84",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

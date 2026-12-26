@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-cli-1.1.0-package.tar.gz",
+      "checksum": "b8e1fb505c7a4955def24e8a4cb7c8b6715835b1d326c09479e9884451ffdf58",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.0.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-semver-1.0.0-package.tar.gz",
+      "checksum": "975e896a55a5ee45d7398bd3792a9c6ffdd13f1b7febd0806e80af637d09021a",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

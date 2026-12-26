@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-web-1.1.0-package.tar.gz",
+      "checksum": "e38471163393449b2f18083a53bd485e0129eb0156b9fd1e029ad8b717572c2a",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

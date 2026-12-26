@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.2.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanju-1.2.0-package.tar.gz",
+      "checksum": "4ac455bb61d1ddd0fea1b72851aeaebc8b695299e60b4243b30447c855917fd0",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

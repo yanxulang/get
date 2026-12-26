@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-yanmai-1.1.0-package.tar.gz",
+      "checksum": "fe72226e20214541af3b57f42f89b054113357b8e6402abd2a48dcc0bd0d062a",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

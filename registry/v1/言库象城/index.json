@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-postgres-1.1.0-package.tar.gz",
+      "checksum": "d359383b477b9ded4e8d2796680188ad61d10bcaeff688a64de39587f55a205d",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}
