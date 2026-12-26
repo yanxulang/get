@@ -1,9 +1,9 @@
 {
   "versions": [
     {
-      "version": "1.1.0",
-      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-markdown-1.1.0-package.tar.gz",
-      "checksum": "ea1dcd509b81b5f6c356f70f4f952878faf69f35dca6d5aa6f5a73ae479e394d",
+      "version": "1.1.1",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-markdown-1.1.1-package.tar.gz",
+      "checksum": "0bc1819dd8976fd90e74a0797a29ae30fa6d1e07929cfd91b582998241f9edd0",
       "yanked": false,
       "vulnerabilities": []
     }
