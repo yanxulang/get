@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-sqlite-1.1.0-package.tar.gz",
+      "checksum": "2c426fade322f30fb4cce962bcba978aa892f73c6af371635ab1dd383f5ca1bd",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

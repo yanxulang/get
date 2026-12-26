@@ -3,6 +3,8 @@ name: Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -13,20 +15,31 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    name: 构建并校验安装入口与 24 个官方包索引
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 获取官方安装器
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装校验通过的官方言序 1.2.1
         run: |
-          set -eux
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/yanxu"
+          url="https://github.com/yanxulang/yanxu/releases/download/v1.2.1/yanxu-x86_64-unknown-linux-gnu.tar.gz"
+          expected="dbf49190e15b037b75fd74f45dfccda074ef6d08a0854761b1e83f418589075f"
+          curl --fail --location --silent --show-error "$url" --output "$RUNNER_TEMP/yanxu/yanxu.tar.gz"
+          printf '%s  %s\n' "$expected" "$RUNNER_TEMP/yanxu/yanxu.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/yanxu/yanxu.tar.gz" -C "$RUNNER_TEMP/yanxu"
+          "$RUNNER_TEMP/yanxu/yanxu" --version
+      - name: 获取官方安装器并构建 24 库只读包注册表
+        run: |
+          set -euo pipefail
           mkdir -p public/windows public/yanbao/windows
           curl --fail --location --silent --show-error \
             https://raw.githubusercontent.com/YanXuLang/yanxu/main/scripts/install.sh \
@@ -40,20 +53,28 @@ jobs:
           curl --fail --location --silent --show-error \
             https://raw.githubusercontent.com/YanXuLang/yanbao/main/scripts/install.ps1 \
             --output public/yanbao/windows/index.html
-          index=registry/v1/yanxu-gui/index.json
-          jq -e '(.versions | length) >= 2 and any(.versions[]; .version == "1.0.2")' "$index" >/dev/null
-          while IFS=$'\t' read -r version url checksum; do
-            archive="$RUNNER_TEMP/yanxu-gui-${version}-package.tar.gz"
-            curl --fail --location --silent --show-error "$url" --output "$archive"
-            printf '%s  %s\n' "$checksum" "$archive" | sha256sum --check
-            rm -f "$archive"
-          done < <(jq -er '.versions[] | [.version, .url, .checksum] | @tsv' "$index")
-          cp -R registry public/packages
+          python3 scripts/build-registry.py \
+            --yanxu-bin "$RUNNER_TEMP/yanxu/yanxu" \
+            --out-dir public
           touch public/.nojekyll
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: 配置 GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: 上传 Pages 制品
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: public
-      - name: 发布安装入口
+
+  deploy:
+    name: 发布安装入口与包注册表
+    needs: build
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 部署到 GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

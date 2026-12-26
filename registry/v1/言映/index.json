@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-orm-1.1.0-package.tar.gz",
+      "checksum": "eb7d3bb8f13504a9de07ba3387495372d48764e2a3247a3303070afc32e37f98",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

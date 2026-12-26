@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-collections-1.1.0-package.tar.gz",
+      "checksum": "fe202016080a2ea5dfbb8f30d880a59da7b20341c6d7cb8fd464041f5639e615",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

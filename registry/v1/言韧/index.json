@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.0.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-retry-1.0.0-package.tar.gz",
+      "checksum": "132d7e891bef761fea24d2c68300903653925352a71244136526324b263efab1",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

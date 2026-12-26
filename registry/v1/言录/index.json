@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-log-1.1.0-package.tar.gz",
+      "checksum": "7e8fb37dd7650ed95493b41a1b6c4b4bd40f06ebf325398601c34e0226c9d984",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

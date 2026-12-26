@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-validate-1.1.0-package.tar.gz",
+      "checksum": "cd036aa629120b5b72fdec24141fae6ec619c4c01d91c4d1a2068c9298616364",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

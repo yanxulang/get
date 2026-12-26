@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-db-1.1.0-package.tar.gz",
+      "checksum": "8ecce0be9f4e019f9ba8652cf0f967be1f7915e7c54a0603f6b80f2796a2951e",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "versions": [
+    {
+      "version": "1.1.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-mysql-1.1.0-package.tar.gz",
+      "checksum": "e33c711415b0393f35f0e51675a6925bf271ec7d07daf181b4a8a3b448dc28e5",
+      "yanked": false,
+      "vulnerabilities": []
+    }
+  ]
+}
