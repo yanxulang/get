@@ -243,16 +243,19 @@ def verify_local_resolve_smoke(yanxu_bin: Path, packages_dir: Path, sample_names
     print(f"Smoke resolve OK for {sample_names} ({len(data['result']['packages'])} locked packages)")
 
 
-def render_packages_html(catalog: dict) -> str:
-    packages = catalog["packages"]
-    counts = {"all": len(packages)}
-    for p in packages:
+def render_packages_html(catalog: dict, community_index: dict | None = None) -> str:
+    official_packages = catalog["packages"]
+    community_packages = [
+        p for p in (community_index or {}).get("packages", []) if p.get("tier") == "community"
+    ]
+    counts = {"all": len(official_packages) + len(community_packages), "community": len(community_packages)}
+    for p in official_packages:
         counts[p["category"]] = counts.get(p["category"], 0) + 1
 
     cards_html = []
-    for p in packages:
+    for p in official_packages:
         name_esc = html.escape(p["name"])
-        repo_esc = html.escape(p["repo"])
+        repo_esc = html.escape(f"yanxulang/{p['repo']}")
         desc_esc = html.escape(p["description"])
         ver_esc = html.escape(p["version"])
         lic_esc = html.escape(p["license"])
@@ -264,9 +267,9 @@ def render_packages_html(catalog: dict) -> str:
         idx_url = html.escape(p["index_url"])
         repo_url = html.escape(p["repository_url"])
         docs_url = html.escape(p["docs_url"])
-        search_blob = html.escape(f"{p['name']} {p['repo']} {p['description']} {cat_label}".lower())
+        search_blob = html.escape(f"{p['name']} {p['repo']} yanxulang/{p['repo']} {p['description']} {cat_label} 官方".lower())
         cards_html.append(
-            f"""      <article class="pkg-card" data-category="{html.escape(cat)}" data-search="{search_blob}">
+            f"""      <article class="pkg-card" data-category="{html.escape(cat)}" data-tier="official" data-search="{search_blob}">
         <div class="pkg-top">
           <div>
             <h3>{name_esc}</h3>
@@ -276,6 +279,7 @@ def render_packages_html(catalog: dict) -> str:
         </div>
         <p class="pkg-desc">{desc_esc}</p>
         <div class="pkg-badges">
+          <span class="badge badge-official">官方认证</span>
           <span class="badge badge-cat">{cat_label}</span>
           {native_badge}
           <span class="badge">{lic_esc}</span>
@@ -292,6 +296,50 @@ def render_packages_html(catalog: dict) -> str:
         </div>
       </article>"""
         )
+
+    for p in community_packages:
+        name_esc = html.escape(str(p.get("name", p.get("repo", ""))))
+        full_esc = html.escape(str(p.get("full_name", "")))
+        desc_esc = html.escape(str(p.get("description", "")))
+        ver_esc = html.escape(str(p.get("version", "0.0.0")))
+        lic_esc = html.escape(str(p.get("license", "")))
+        min_yx = html.escape(str(p.get("yanxu", ">=1.0.0")))
+        native_badge = '<span class="badge badge-native">含原生扩展</span>' if p.get("native") else '<span class="badge">纯言序</span>'
+        stars = int(p.get("stars") or 0)
+        cmd_esc = html.escape(str(p.get("install_command", f"yanbao add {p.get('full_name', '')}")))
+        repo_url = html.escape(str(p.get("repository_url", "")))
+        docs_url = html.escape(str(p.get("docs_url") or p.get("repository_url", "")))
+        search_blob = html.escape(
+            f"{p.get('name', '')} {p.get('repo', '')} {p.get('full_name', '')} {p.get('description', '')} 社区".lower()
+        )
+        cards_html.append(
+            f"""      <article class="pkg-card" data-category="community" data-tier="community" data-search="{search_blob}">
+        <div class="pkg-top">
+          <div>
+            <h3>{name_esc}</h3>
+            <p class="pkg-repo">{full_esc}</p>
+          </div>
+          <span class="pkg-ver">v{ver_esc}</span>
+        </div>
+        <p class="pkg-desc">{desc_esc}</p>
+        <div class="pkg-badges">
+          <span class="badge">社区生态 · ★ {stars}</span>
+          {native_badge}
+          <span class="badge">{lic_esc}</span>
+          <span class="badge">言序 {min_yx}</span>
+        </div>
+        <div class="pkg-cmd">
+          <code>{cmd_esc}</code>
+          <button type="button" class="copy-btn" data-copy="{cmd_esc}" aria-label="复制安装命令">复制</button>
+        </div>
+        <div class="pkg-links">
+          <a href="{docs_url}">主页 ↗</a>
+          <a href="{repo_url}">GitHub ↗</a>
+        </div>
+      </article>"""
+        )
+
+    packages = official_packages
 
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -414,6 +462,7 @@ def render_packages_html(catalog: dict) -> str:
       <div class="top-links">
         <a class="primary" href="https://docs.yanxu.dev/tooling/package-manager/">言包使用指南 ↗</a>
         <a href="v1/catalog.json">catalog.json</a>
+        <a href="v1/community-index.json">community-index.json</a>
         <a href="https://yanxu.dev/">返回官网 ↗</a>
         <a href="https://github.com/yanxulang/get">索引仓库 ↗</a>
       </div>
@@ -427,8 +476,9 @@ def render_packages_html(catalog: dict) -> str:
         <button type="button" class="filter-btn" data-cat="data">数据与存储 ({counts.get("data", 0)})</button>
         <button type="button" class="filter-btn" data-cat="desktop">桌面界面 ({counts.get("desktop", 0)})</button>
         <button type="button" class="filter-btn" data-cat="core-libs">基础与工程库 ({counts.get("core-libs", 0)})</button>
+        <button type="button" class="filter-btn" data-cat="community">社区生态 ({counts.get("community", 0)})</button>
       </div>
-      <input id="search" type="search" placeholder="搜索包名、仓库名或用途…" aria-label="搜索官方包" />
+      <input id="search" type="search" placeholder="搜索包名、owner/repo 或用途…" aria-label="搜索言序包" />
     </div>
     <section class="grid" id="pkg-grid">
 {chr(10).join(cards_html)}
@@ -436,7 +486,7 @@ def render_packages_html(catalog: dict) -> str:
   </main>
   <footer>
     <div class="wrap">
-      默认注册表地址：<code>{REGISTRY_BASE_URL}</code> · 言包 0.8.0 起可使用 <code>yanbao add &lt;包名&gt; --official</code> 直接添加。
+      官方只读注册表：<code>{REGISTRY_BASE_URL}</code> · 社区包直接托管于 GitHub（为仓库添加 <code>yanxu-package</code> topic 与根目录格式 2 <code>言序.toml</code> 即自动收录），使用 <code>yanbao add &lt;owner&gt;/yanxu-&lt;包名&gt;</code> 安装。
     </div>
   </footer>
   <script>
@@ -478,6 +528,7 @@ def main() -> None:
     parser.add_argument("--root", default=Path(__file__).resolve().parent.parent, type=Path)
     parser.add_argument("--out-dir", required=True, type=Path, help="Public output directory (e.g. public)")
     parser.add_argument("--local-repos-dir", type=Path, default=None, help="Optional directory containing local clones")
+    parser.add_argument("--community-index", type=Path, default=None, help="Optional path to community-index.json")
     parser.add_argument("--skip-external-download", action="store_true", help="Skip downloading external URLs (local fast test)")
     args = parser.parse_args()
 
@@ -571,9 +622,20 @@ def main() -> None:
         # Smoke test real yanxu resolution on ASCII + Chinese packages (including native package)
         verify_local_resolve_smoke(args.yanxu_bin, packages_out, ["yanxu-http", "言据", "言验"], tmp)
 
+        community_index = None
+        if args.community_index is not None and args.community_index.is_file():
+            community_index = json.loads(args.community_index.read_text(encoding="utf-8"))
+
         # Render human-readable registry browse page
-        (packages_out / "index.html").write_text(render_packages_html(catalog), encoding="utf-8")
-        print(f"\nRegistry ready at {packages_out} ({len(sources['packages'])} official packages verified)")
+        (packages_out / "index.html").write_text(
+            render_packages_html(catalog, community_index),
+            encoding="utf-8",
+        )
+        community_n = (community_index or {}).get("community_count", 0)
+        print(
+            f"\nRegistry ready at {packages_out} "
+            f"({len(sources['packages'])} official + {community_n} community packages verified)"
+        )
 
 
 if __name__ == "__main__":
