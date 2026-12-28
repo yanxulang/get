@@ -29,12 +29,12 @@ jobs:
           python-version: "3.12"
       - name: 运行社区索引器单元测试
         run: python3 scripts/test-community-index.py
-      - name: 安装校验通过的官方言序 1.2.1
+      - name: 安装校验通过的官方言序 2.0.0
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/yanxu"
-          url="https://github.com/yanxulang/yanxu/releases/download/v1.2.1/yanxu-x86_64-unknown-linux-gnu.tar.gz"
-          expected="dbf49190e15b037b75fd74f45dfccda074ef6d08a0854761b1e83f418589075f"
+          url="https://github.com/yanxulang/yanxu/releases/download/v2.0.0/yanxu-x86_64-unknown-linux-gnu.tar.gz"
+          expected="e30f55be37551236a31eb217cdb2994e3a0e2da232d338d9e235e879d54889ed"
           curl --fail --location --silent --show-error "$url" --output "$RUNNER_TEMP/yanxu/yanxu.tar.gz"
           printf '%s  %s\n' "$expected" "$RUNNER_TEMP/yanxu/yanxu.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/yanxu/yanxu.tar.gz" -C "$RUNNER_TEMP/yanxu"

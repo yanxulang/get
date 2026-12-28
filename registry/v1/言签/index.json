@@ -1,9 +1,9 @@
 {
   "versions": [
     {
-      "version": "1.0.0",
-      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-jwt-1.0.0-package.tar.gz",
-      "checksum": "27b2835ba0e5ac50051279d6c99d0c62a3481fe38b3fab68031a7831d579bdeb",
+      "version": "2.0.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-jwt-2.0.0-package.tar.gz",
+      "checksum": "c02b6dd88cf8a09ff38de7a7f07d9a4a57f6caaeaeb081626b9795ce28497f37",
       "yanked": false,
       "vulnerabilities": []
     }

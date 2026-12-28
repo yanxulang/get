@@ -1,9 +1,9 @@
 {
   "versions": [
     {
-      "version": "1.2.0",
-      "url": "https://get.yanxu.dev/packages/v1/archives/yanju-1.2.0-package.tar.gz",
-      "checksum": "4ac455bb61d1ddd0fea1b72851aeaebc8b695299e60b4243b30447c855917fd0",
+      "version": "2.0.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanju-2.0.0-package.tar.gz",
+      "checksum": "b06b495a8d9d4b2a8f518b095a4d071b27c60fd2e3b1dd2299d3d7b3e004703b",
       "yanked": false,
       "vulnerabilities": []
     }

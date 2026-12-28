@@ -1,9 +1,9 @@
 {
   "versions": [
     {
-      "version": "1.0.0",
-      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-platform-1.0.0-package.tar.gz",
-      "checksum": "66087d04da6cb3c175b33f1034af4f7f020185f7e2fcbb8c46aab2b8ca4b6210",
+      "version": "2.0.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-platform-2.0.0-package.tar.gz",
+      "checksum": "ed9f0acb9bcbec24c5ba016a6bdba54fcf5e1a257a3261c7268b60c5dc88c045",
       "yanked": false,
       "vulnerabilities": []
     }
