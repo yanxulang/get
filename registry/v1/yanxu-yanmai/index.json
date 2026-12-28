@@ -1,9 +1,9 @@
 {
   "versions": [
     {
-      "version": "1.1.0",
-      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-yanmai-1.1.0-package.tar.gz",
-      "checksum": "fe72226e20214541af3b57f42f89b054113357b8e6402abd2a48dcc0bd0d062a",
+      "version": "2.0.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-yanmai-2.0.0-package.tar.gz",
+      "checksum": "be844f3187fd6a12070fb0e7682cf83fc1173d826cd5c3791b9122fd25415950",
       "yanked": false,
       "vulnerabilities": []
     }

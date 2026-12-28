@@ -1,9 +1,9 @@
 {
   "versions": [
     {
-      "version": "1.0.0",
-      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-semver-1.0.0-package.tar.gz",
-      "checksum": "975e896a55a5ee45d7398bd3792a9c6ffdd13f1b7febd0806e80af637d09021a",
+      "version": "2.0.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-semver-2.0.0-package.tar.gz",
+      "checksum": "e843ad79fefc0d82aa80e68a4d84e6894d864c231bccaa472a6d8035eb21c44e",
       "yanked": false,
       "vulnerabilities": []
     }

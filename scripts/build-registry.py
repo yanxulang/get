@@ -212,7 +212,7 @@ def verify_local_resolve_smoke(yanxu_bin: Path, packages_dir: Path, sample_names
     consumer = tmp_dir / "smoke-consumer"
     (consumer / "src").mkdir(parents=True)
     (consumer / "言序.toml").write_text(
-        "[包]\n格式 = 2\n名称 = \"registry-smoke\"\n版本 = \"0.1.0\"\n言序 = \">=1.2.1\"\n入口 = \"src/主.yx\"\n\n"
+        "[包]\n格式 = 2\n名称 = \"registry-smoke\"\n版本 = \"0.1.0\"\n言序 = \">=2.0.0\"\n入口 = \"src/主.yx\"\n\n"
         "[依赖]\n\n[权限]\n文件 = []\n网络 = []\n",
         encoding="utf-8",
     )
@@ -226,7 +226,7 @@ def verify_local_resolve_smoke(yanxu_bin: Path, packages_dir: Path, sample_names
                 "package": name,
                 "source": "registry",
                 "source_value": f"file://{local_reg}",
-                "version": "^1.0",
+                "version": "^2.0",
                 "development": False,
             },
             ensure_ascii=False,
@@ -259,7 +259,7 @@ def render_packages_html(catalog: dict, community_index: dict | None = None) -> 
         desc_esc = html.escape(p["description"])
         ver_esc = html.escape(p["version"])
         lic_esc = html.escape(p["license"])
-        min_yx = html.escape(p["minimum_yanxu"] or ">=1.1.12")
+        min_yx = html.escape(p["minimum_yanxu"] or ">=2.0.0")
         cat = p["category"]
         cat_label = html.escape(CATEGORY_LABELS.get(cat, cat))
         native_badge = '<span class="badge badge-native">含原生扩展</span>' if p["native"] else '<span class="badge">纯言序</span>'
@@ -457,7 +457,7 @@ def render_packages_html(catalog: dict, community_index: dict | None = None) -> 
       <p class="eyebrow">Yanxu Official Read-Only Registry · v1</p>
       <h1>言序官方包注册表</h1>
       <p class="lede">
-        收录全部 {len(packages)} 个官方生态库的确定性归档与 SHA-256 校验索引。所有制品均由官方 <code>yanxu 1.2.1</code> 在 GitHub Actions 从不可变提交哈希可复现构建，并在部署前逐一校验摘要。
+        收录全部 {len(packages)} 个官方生态库的确定性归档与 SHA-256 校验索引。所有制品均由官方 <code>yanxu 2.0.0</code> 在 GitHub Actions 从不可变提交哈希可复现构建，并在部署前逐一校验摘要。
       </p>
       <div class="top-links">
         <a class="primary" href="https://docs.yanxu.dev/tooling/package-manager/">言包使用指南 ↗</a>

@@ -1,9 +1,9 @@
 {
   "versions": [
     {
-      "version": "1.1.0",
-      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-datetime-1.1.0-package.tar.gz",
-      "checksum": "6376972877de5a10fade08ddd5eedcbcdffb9c16b7b7d7445bede2b24f70bc84",
+      "version": "2.0.0",
+      "url": "https://get.yanxu.dev/packages/v1/archives/yanxu-datetime-2.0.0-package.tar.gz",
+      "checksum": "240e7e81d92b4751b9f2c7889a9c4d20fc91f918589873849db960db5d83690a",
       "yanked": false,
       "vulnerabilities": []
     }
